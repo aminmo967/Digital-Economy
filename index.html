@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#155e75">
+<title>ماشین‌حساب آمارگیری اقتصاد دیجیتال ۱۴۰۵</title>
+<style>
+:root{--ink:#172b3a;--muted:#607482;--line:#dbe5ea;--bg:#f3f7f9;--brand:#155e75;--brand2:#0e7490;--soft:#e7f3f6;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:980px;margin:auto;padding:18px}
+header{background:linear-gradient(135deg,#164e63,#0e7490);color:white;padding:24px 20px;border-radius:18px;margin:8px 0 18px}
+h1{font-size:21px;margin:0 0 6px}header p{margin:0;color:#e3f3f7;font-size:13px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 3px 14px #18394a0a}
+h2{font-size:17px;margin:0 0 12px}.hint{font-size:12px;color:var(--muted);margin:5px 0 12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+button{border:0;border-radius:10px;padding:10px 14px;font:inherit;font-size:13px;cursor:pointer;background:var(--brand);color:white}
+button.secondary{background:var(--soft);color:var(--brand)}button.danger{background:#fff0f0;color:#a52c2c}
+button:focus,input:focus,select:focus{outline:2px solid #38a3bc;outline-offset:1px}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:650px;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:9px 7px;text-align:right;vertical-align:middle}
+th{background:#f5f9fa;font-weight:700;white-space:nowrap}
+input,select{width:100%;border:1px solid #cbd8de;border-radius:8px;padding:9px 7px;background:white;font:inherit;font-size:13px;color:var(--ink)}
+input[type=number]{min-width:75px}
+.resultgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.metric{background:var(--soft);padding:13px;border-radius:12px}
+.metric small{display:block;color:var(--muted);font-size:12px}.metric strong{font-size:23px;color:var(--brand);font-variant-numeric:tabular-nums}
+.breakdown{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.breakdown table{min-width:0}
+.note{background:#fff8e7;border:1px solid #f1dfaa;border-radius:12px;padding:12px;font-size:12px;color:#6b5420}
+footer{color:var(--muted);font-size:11px;text-align:center;padding:18px}
+@media(max-width:600px){.wrap{padding:10px}header{padding:19px 15px}h1{font-size:18px}.resultgrid,.breakdown{grid-template-columns:1fr}.card{padding:12px}}
+@media print{body{background:white}.wrap{max-width:none;padding:0}header{background:white;color:black;border:1px solid #aaa}header p{color:#333}.actions,.deletecol,footer{display:none!important}.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>ماشین‌حساب متوسط تعداد کارکنان</h1>
+<p>طرح آمارگیری از کارگاه‌های لایه دوم اقتصاد دیجیتال ـ سال ۱۴۰۵</p>
+</header>
+
+<section class="card">
+<h2>۱) اطلاعات کارکنان را وارد کنید</h2>
+<p class="hint">هر ردیف را برای یک گروه از کارکنان با مدرک، نوع تخصص، تعداد افراد و تعداد ماه‌های اشتغال وارد کنید. اگر افراد یک گروه مدت اشتغال متفاوت دارند، آن‌ها را در ردیف‌های جداگانه ثبت کنید.</p>
+<div class="tablewrap">
+<table id="entryTable">
+<thead><tr>
+<th>ردیف</th><th>مدرک تحصیلی</th><th>نوع تخصص</th><th>تعداد کارکنان</th><th>ماه اشتغال</th><th>نفرـماه</th><th class="deletecol">حذف</th>
+</tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+<div class="actions">
+<button onclick="addRow()">＋ افزودن ردیف</button>
+<button class="secondary" onclick="resetAll()">شروع کارگاه جدید</button>
+<button class="secondary" onclick="window.print()">چاپ نتیجه</button>
+<button class="secondary" onclick="downloadCSV()">دریافت فایل CSV</button>
+</div>
+</section>
+
+<section class="card">
+<h2>۲) نتیجه محاسبه</h2>
+<div class="resultgrid">
+<div class="metric"><small>مجموع نفرـماه</small><strong id="personMonths">۰</strong></div>
+<div class="metric"><small>متوسط کل کارکنان در سال</small><strong id="average">۰</strong></div>
+</div>
+<p class="hint">فرمول: مجموع (تعداد کارکنان × ماه‌های اشتغال) ÷ ۱۲</p>
+</section>
+
+<section class="card">
+<h2>۳) متوسط کارکنان به تفکیک مدرک و تخصص</h2>
+<div class="breakdown">
+<div>
+<h3 style="font-size:14px;margin:0 0 8px">برحسب مدرک تحصیلی</h3>
+<table><thead><tr><th>مدرک</th><th>متوسط</th></tr></thead><tbody id="educationSummary"></tbody></table>
+</div>
+<div>
+<h3 style="font-size:14px;margin:0 0 8px">برحسب نوع تخصص</h3>
+<table><thead><tr><th>تخصص</th><th>متوسط</th></tr></thead><tbody id="specialtySummary"></tbody></table>
+</div>
+</div>
+</section>
+
+<div class="note"><b>توجه:</b> این ابزار کمکی برای محاسبه نفرـماه و متوسط سالانه است؛ جایگزین پرسشنامه یا دستورالعمل رسمی نیست. طبقه‌بندی نهایی مدرک و تخصص و شیوه گرد کردن عدد را مطابق گزینه‌ها و دستورالعمل رسمی طرح انجام دهید. تخصص مرتبط با ICT یعنی تخصص مرتبط با فناوری اطلاعات و ارتباطات.</div>
+<footer>اطلاعات فقط در همین مرورگر محاسبه می‌شود و به سرور ارسال نمی‌شود. برای حفظ سوابق، نتیجه را چاپ یا CSV دریافت کنید.</footer>
+</div>
+<script>
+const educations=['بی‌سواد / ابتدایی','راهنمایی / متوسطه اول','دیپلم','کاردانی','کارشناسی','کارشناسی ارشد','دکتری و بالاتر','سایر / نامشخص'];
+const specialties=['مرتبط با ICT','غیرمرتبط با ICT','نامشخص'];
+let nextId=1;
+function addRow(data={}) {
+ const id=nextId++;
+ const tr=document.createElement('tr'); tr.dataset.id=id;
+ const opts=(arr,selected)=>arr.map(x=>`<option ${x===selected?'selected':''}>${x}</option>`).join('');
+ tr.innerHTML=`<td class="num"></td>
+ <td><select class="edu">${opts(educations,data.edu||'کارشناسی')}</select></td>
+ <td><select class="spec">${opts(specialties,data.spec||'مرتبط با ICT')}</select></td>
+ <td><input class="count" type="number" min="0" step="1" inputmode="numeric" value="${data.count??''}" placeholder="مثلاً ۲"></td>
+ <td><input class="months" type="number" min="0" max="12" step="0.5" inputmode="decimal" value="${data.months??12}" placeholder="۰ تا ۱۲"></td>
+ <td class="pm">۰</td>
+ <td class="deletecol"><button class="danger" type="button" onclick="this.closest('tr').remove();recalc()">حذف</button></td>`;
+ document.getElementById('rows').appendChild(tr);
+ tr.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',recalc));
+ recalc();
+}
+function fa(n,d=2){return Number(n).toLocaleString('fa-IR',{maximumFractionDigits:d});}
+function recalc(){
+ const totals={edu:{},spec:{}}, rows=[...document.querySelectorAll('#rows tr')];let pm=0;
+ rows.forEach((tr,i)=>{
+  tr.querySelector('.num').textContent=fa(i+1,0);
+  const count=Math.max(0,Number(tr.querySelector('.count').value)||0);
+  const months=Math.max(0,Math.min(12,Number(tr.querySelector('.months').value)||0));
+  const value=count*months;pm+=value;tr.querySelector('.pm').textContent=fa(value);
+  const edu=tr.querySelector('.edu').value,spec=tr.querySelector('.spec').value;
+  totals.edu[edu]=(totals.edu[edu]||0)+value;
+  totals.spec[spec]=(totals.spec[spec]||0)+value;
+ });
+ document.getElementById('personMonths').textContent=fa(pm);
+ document.getElementById('average').textContent=fa(pm/12);
+ document.getElementById('educationSummary').innerHTML=educations.map(k=>`<tr><td>${k}</td><td>${fa((totals.edu[k]||0)/12)}</td></tr>`).join('');
+ document.getElementById('specialtySummary').innerHTML=specialties.map(k=>`<tr><td>${k}</td><td>${fa((totals.spec[k]||0)/12)}</td></tr>`).join('');
+}
+function resetAll(){document.getElementById('rows').innerHTML='';nextId=1;addRow({months:12});}
+function downloadCSV(){
+ const lines=[['ردیف','مدرک تحصیلی','نوع تخصص','تعداد کارکنان','ماه اشتغال','نفرماه']];
+ [...document.querySelectorAll('#rows tr')].forEach((tr,i)=>lines.push([
+ i+1,tr.querySelector('.edu').value,tr.querySelector('.spec').value,
+ tr.querySelector('.count').value,tr.querySelector('.months').value,
+ (Number(tr.querySelector('.count').value)||0)*(Number(tr.querySelector('.months').value)||0)
+ ]));
+ lines.push([]);lines.push(['مجموع نفرماه',document.getElementById('personMonths').textContent]);
+ lines.push(['متوسط کل کارکنان',document.getElementById('average').textContent]);
+ const csv='\ufeff'+lines.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='natije-miyangin-karkonan.csv';a.click();URL.revokeObjectURL(a.href);
+}
+addRow({months:12});addRow({months:12});addRow({months:12});
+</script>
+</body></html>
