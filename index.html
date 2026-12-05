@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
@@ -6,35 +7,106 @@
 <meta name="theme-color" content="#155e75">
 <title>ماشین‌حساب آمارگیری اقتصاد دیجیتال ۱۴۰۵</title>
 <style>
-:root{--ink:#172b3a;--muted:#607482;--line:#dbe5ea;--bg:#f3f7f9;--brand:#155e75;--brand2:#0e7490;--soft:#e7f3f6;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+:root{
+--ink:#172b3a;--muted:#607482;--line:#dbe5ea;
+--bg:#f3f7f9;--brand:#155e75;--brand2:#0e7490;
+--soft:#e7f3f6;--white:#fff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:Tahoma,Arial,sans-serif;line-height:1.8}
 .wrap{max-width:980px;margin:auto;padding:18px}
-header{background:linear-gradient(135deg,#164e63,#0e7490);color:white;padding:24px 20px;border-radius:18px;margin:8px 0 18px}
-h1{font-size:21px;margin:0 0 6px}header p{margin:0;color:#e3f3f7;font-size:13px}
-.card{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 3px 14px #18394a0a}
-h2{font-size:17px;margin:0 0 12px}.hint{font-size:12px;color:var(--muted);margin:5px 0 12px}
+header{
+background:linear-gradient(135deg,#164e63,#0e7490);
+color:white;padding:24px 20px;border-radius:18px;margin:8px 0 18px
+}
+h1{font-size:21px;margin:0 0 6px}
+header p{margin:0;color:#e3f3f7;font-size:13px}
+.card{
+background:white;border:1px solid var(--line);border-radius:16px;
+padding:16px;margin:14px 0;box-shadow:0 3px 14px #18394a0a
+}
+h2{font-size:17px;margin:0 0 12px}
+h3{font-size:14px}
+.hint{font-size:12px;color:var(--muted);margin:5px 0 12px}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-button{border:0;border-radius:10px;padding:10px 14px;font:inherit;font-size:13px;cursor:pointer;background:var(--brand);color:white}
-button.secondary{background:var(--soft);color:var(--brand)}button.danger{background:#fff0f0;color:#a52c2c}
-button:focus,input:focus,select:focus{outline:2px solid #38a3bc;outline-offset:1px}
-.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:650px;font-size:13px}
-th,td{border-bottom:1px solid var(--line);padding:9px 7px;text-align:right;vertical-align:middle}
+button{
+border:0;border-radius:10px;padding:10px 14px;font:inherit;
+font-size:13px;cursor:pointer;background:var(--brand);color:white
+}
+button.secondary{background:var(--soft);color:var(--brand)}
+button.danger{background:#fff0f0;color:#a52c2c}
+button:focus,input:focus,select:focus{
+outline:2px solid #38a3bc;outline-offset:1px
+}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px;font-size:13px}
+th,td{
+border-bottom:1px solid var(--line);padding:9px 7px;
+text-align:right;vertical-align:middle
+}
 th{background:#f5f9fa;font-weight:700;white-space:nowrap}
-input,select{width:100%;border:1px solid #cbd8de;border-radius:8px;padding:9px 7px;background:white;font:inherit;font-size:13px;color:var(--ink)}
+input,select{
+width:100%;border:1px solid #cbd8de;border-radius:8px;
+padding:9px 7px;background:white;font:inherit;font-size:13px;color:var(--ink)
+}
 input[type=number]{min-width:75px}
-.resultgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.resultgrid{
+display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px
+}
 .metric{background:var(--soft);padding:13px;border-radius:12px}
-.metric small{display:block;color:var(--muted);font-size:12px}.metric strong{font-size:23px;color:var(--brand);font-variant-numeric:tabular-nums}
-.breakdown{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.metric small{display:block;color:var(--muted);font-size:12px}
+.metric strong{
+font-size:23px;color:var(--brand);font-variant-numeric:tabular-nums
+}
+.breakdown{
+display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px
+}
 .breakdown table{min-width:0}
-.note{background:#fff8e7;border:1px solid #f1dfaa;border-radius:12px;padding:12px;font-size:12px;color:#6b5420}
+.note{
+background:#fff8e7;border:1px solid #f1dfaa;border-radius:12px;
+padding:12px;font-size:12px;color:#6b5420
+}
+.salarygrid{
+display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px
+}
+.salarybox{
+background:#f5f9fa;border:1px solid var(--line);
+border-radius:12px;padding:12px
+}
+.salarybox h3{margin:0 0 10px;color:var(--brand)}
+.salarybox label{
+display:block;font-size:12px;color:var(--muted);margin:7px 0 3px
+}
+.salaryresult{
+margin-top:10px;padding:9px;background:var(--soft);
+border-radius:8px;font-size:12px
+}
+.salaryresult strong{display:block;color:var(--brand);font-size:15px}
 footer{color:var(--muted);font-size:11px;text-align:center;padding:18px}
-@media(max-width:600px){.wrap{padding:10px}header{padding:19px 15px}h1{font-size:18px}.resultgrid,.breakdown{grid-template-columns:1fr}.card{padding:12px}}
-@media print{body{background:white}.wrap{max-width:none;padding:0}header{background:white;color:black;border:1px solid #aaa}header p{color:#333}.actions,.deletecol,footer{display:none!important}.card{box-shadow:none;break-inside:avoid}}
+@media(max-width:700px){
+.salarygrid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+.wrap{padding:10px}
+header{padding:19px 15px}
+h1{font-size:18px}
+.resultgrid,.breakdown{grid-template-columns:1fr}
+.card{padding:12px}
+}
+@media print{
+body{background:white}
+.wrap{max-width:none;padding:0}
+header{background:white;color:black;border:1px solid #aaa}
+header p{color:#333}
+.actions,.deletecol,footer{display:none!important}
+.card{box-shadow:none;break-inside:avoid}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
+
 <header>
 <h1>ماشین‌حساب متوسط تعداد کارکنان</h1>
 <p>طرح آمارگیری از کارگاه‌های لایه دوم اقتصاد دیجیتال ـ سال ۱۴۰۵</p>
@@ -42,15 +114,29 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:18px}
 
 <section class="card">
 <h2>۱) اطلاعات کارکنان را وارد کنید</h2>
-<p class="hint">هر ردیف را برای یک گروه از کارکنان با مدرک، نوع تخصص، تعداد افراد و تعداد ماه‌های اشتغال وارد کنید. اگر افراد یک گروه مدت اشتغال متفاوت دارند، آن‌ها را در ردیف‌های جداگانه ثبت کنید.</p>
+<p class="hint">
+هر ردیف را برای یک گروه از کارکنان با مدرک، نوع تخصص،
+تعداد افراد و تعداد ماه‌های اشتغال وارد کنید.
+اگر افراد یک گروه مدت اشتغال متفاوت دارند، آن‌ها را در ردیف‌های جداگانه ثبت کنید.
+</p>
+
 <div class="tablewrap">
 <table id="entryTable">
-<thead><tr>
-<th>ردیف</th><th>مدرک تحصیلی</th><th>نوع تخصص</th><th>تعداد کارکنان</th><th>ماه اشتغال</th><th>نفرـماه</th><th class="deletecol">حذف</th>
-</tr></thead>
+<thead>
+<tr>
+<th>ردیف</th>
+<th>مدرک تحصیلی</th>
+<th>نوع تخصص</th>
+<th>تعداد کارکنان</th>
+<th>ماه اشتغال</th>
+<th>نفرـماه</th>
+<th class="deletecol">حذف</th>
+</tr>
+</thead>
 <tbody id="rows"></tbody>
 </table>
 </div>
+
 <div class="actions">
 <button onclick="addRow()">＋ افزودن ردیف</button>
 <button class="secondary" onclick="resetAll()">شروع کارگاه جدید</button>
@@ -60,10 +146,16 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:18px}
 </section>
 
 <section class="card">
-<h2>۲) نتیجه محاسبه</h2>
+<h2>۲) نتیجه محاسبه متوسط کارکنان</h2>
 <div class="resultgrid">
-<div class="metric"><small>مجموع نفرـماه</small><strong id="personMonths">۰</strong></div>
-<div class="metric"><small>متوسط کل کارکنان در سال</small><strong id="average">۰</strong></div>
+<div class="metric">
+<small>مجموع نفرـماه</small>
+<strong id="personMonths">۰</strong>
+</div>
+<div class="metric">
+<small>متوسط کل کارکنان در سال</small>
+<strong id="average">۰</strong>
+</div>
 </div>
 <p class="hint">فرمول: مجموع (تعداد کارکنان × ماه‌های اشتغال) ÷ ۱۲</p>
 </section>
@@ -72,68 +164,342 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:18px}
 <h2>۳) متوسط کارکنان به تفکیک مدرک و تخصص</h2>
 <div class="breakdown">
 <div>
-<h3 style="font-size:14px;margin:0 0 8px">برحسب مدرک تحصیلی</h3>
-<table><thead><tr><th>مدرک</th><th>متوسط</th></tr></thead><tbody id="educationSummary"></tbody></table>
+<h3 style="margin:0 0 8px">برحسب مدرک تحصیلی</h3>
+<table>
+<thead><tr><th>مدرک</th><th>متوسط</th></tr></thead>
+<tbody id="educationSummary"></tbody>
+</table>
 </div>
 <div>
-<h3 style="font-size:14px;margin:0 0 8px">برحسب نوع تخصص</h3>
-<table><thead><tr><th>تخصص</th><th>متوسط</th></tr></thead><tbody id="specialtySummary"></tbody></table>
+<h3 style="margin:0 0 8px">برحسب نوع تخصص</h3>
+<table>
+<thead><tr><th>تخصص</th><th>متوسط</th></tr></thead>
+<tbody id="specialtySummary"></tbody>
+</table>
 </div>
 </div>
 </section>
 
-<div class="note"><b>توجه:</b> این ابزار کمکی برای محاسبه نفرـماه و متوسط سالانه است؛ جایگزین پرسشنامه یا دستورالعمل رسمی نیست. طبقه‌بندی نهایی مدرک و تخصص و شیوه گرد کردن عدد را مطابق گزینه‌ها و دستورالعمل رسمی طرح انجام دهید. تخصص مرتبط با ICT یعنی تخصص مرتبط با فناوری اطلاعات و ارتباطات.</div>
-<footer>اطلاعات فقط در همین مرورگر محاسبه می‌شود و به سرور ارسال نمی‌شود. برای حفظ سوابق، نتیجه را چاپ یا CSV دریافت کنید.</footer>
+<!-- بخش جدید حقوق و دستمزد -->
+<section class="card">
+<h2>۴) محاسبه حقوق و مزایای کارکنان</h2>
+<p class="hint">
+برای هر گروه، مبلغ اعلام‌شده توسط پاسخگو را وارد کنید.
+اگر مبلغ ماهانه است، ابزار آن را در ۱۲ ضرب می‌کند.
+اگر مبلغ سالانه است، همان مبلغ به‌عنوان مبلغ سالانه ثبت می‌شود.
+مبالغ را به ریال وارد کنید.
+</p>
+
+<div class="salarygrid">
+
+<div class="salarybox">
+<h3>کارکنان تمام‌وقت</h3>
+<label>مبلغ اعلام‌شده</label>
+<input id="fullAmount" type="number" min="0" step="any"
+placeholder="مثلاً ۲۰۰۰۰۰۰۰۰">
+<label>نوع مبلغ</label>
+<select id="fullType">
+<option value="monthly">ماهانه</option>
+<option value="annual">سالانه</option>
+</select>
+<div class="salaryresult">
+مبلغ سالانه این گروه
+<strong id="fullAnnual">۰ ریال</strong>
+معادل ماهانه
+<strong id="fullMonthly">۰ ریال</strong>
 </div>
+</div>
+
+<div class="salarybox">
+<h3>کارکنان پاره‌وقت</h3>
+<label>مبلغ اعلام‌شده</label>
+<input id="partAmount" type="number" min="0" step="any"
+placeholder="مثلاً ۱۰۰۰۰۰۰۰۰">
+<label>نوع مبلغ</label>
+<select id="partType">
+<option value="monthly">ماهانه</option>
+<option value="annual">سالانه</option>
+</select>
+<div class="salaryresult">
+مبلغ سالانه این گروه
+<strong id="partAnnual">۰ ریال</strong>
+معادل ماهانه
+<strong id="partMonthly">۰ ریال</strong>
+</div>
+</div>
+
+<div class="salarybox">
+<h3>کارکنان بدون مزد</h3>
+<label>مبلغ اعلام‌شده</label>
+<input id="unpaidAmount" type="number" min="0" step="any"
+placeholder="در صورت نداشتن پرداخت، صفر">
+<label>نوع مبلغ</label>
+<select id="unpaidType">
+<option value="monthly">ماهانه</option>
+<option value="annual">سالانه</option>
+</select>
+<div class="salaryresult">
+مبلغ سالانه این گروه
+<strong id="unpaidAnnual">۰ ریال</strong>
+معادل ماهانه
+<strong id="unpaidMonthly">۰ ریال</strong>
+</div>
+</div>
+
+</div>
+
+<div class="resultgrid" style="margin-top:14px">
+<div class="metric">
+<small>مجموع حقوق و مزایای سالانه کل کارگاه</small>
+<strong id="totalAnnual">۰</strong>
+<small>ریال</small>
+</div>
+<div class="metric">
+<small>معادل ماهانه مجموع پرداختی‌ها</small>
+<strong id="totalMonthly">۰</strong>
+<small>ریال</small>
+</div>
+</div>
+<p class="hint">
+فرمول تبدیل: مبلغ ماهانه × ۱۲ = مبلغ سالانه.
+مبلغ سالانه ÷ ۱۲ = معادل ماهانه.
+</p>
+</section>
+
+<div class="note">
+<b>توجه:</b>
+این ابزار کمکی برای محاسبه نفرـماه، متوسط سالانه کارکنان
+و تبدیل مبلغ حقوق ماهانه و سالانه است؛ جایگزین پرسشنامه یا
+دستورالعمل رسمی نیست. طبقه‌بندی نهایی مدرک و تخصص و شیوه
+گرد کردن عدد را مطابق گزینه‌ها و دستورالعمل رسمی طرح انجام دهید.
+تخصص مرتبط با ICT یعنی تخصص مرتبط با فناوری اطلاعات و ارتباطات.
+برای گروه بدون مزد، در صورت نداشتن پرداخت حقوق و مزایا، مبلغ صفر وارد شود.
+</div>
+
+<footer>
+اطلاعات فقط در همین مرورگر محاسبه می‌شود و به سرور ارسال نمی‌شود.
+برای حفظ سوابق، نتیجه را چاپ یا CSV دریافت کنید.
+</footer>
+</div>
+
 <script>
-const educations=['بی‌سواد / ابتدایی','راهنمایی / متوسطه اول','دیپلم','کاردانی','کارشناسی','کارشناسی ارشد','دکتری و بالاتر','سایر / نامشخص'];
-const specialties=['مرتبط با ICT','غیرمرتبط با ICT','نامشخص'];
+const educations=[
+'بی‌سواد / ابتدایی','راهنمایی / متوسطه اول','دیپلم',
+'کاردانی','کارشناسی','کارشناسی ارشد','دکتری و بالاتر','سایر / نامشخص'
+];
+const specialties=[
+'مرتبط با ICT','غیرمرتبط با ICT','نامشخص'
+];
+
 let nextId=1;
+
 function addRow(data={}) {
  const id=nextId++;
- const tr=document.createElement('tr'); tr.dataset.id=id;
- const opts=(arr,selected)=>arr.map(x=>`<option ${x===selected?'selected':''}>${x}</option>`).join('');
- tr.innerHTML=`<td class="num"></td>
+ const tr=document.createElement('tr');
+ tr.dataset.id=id;
+
+ const opts=(arr,selected)=>
+ arr.map(x=>`<option ${x===selected?'selected':''}>${x}</option>`).join('');
+
+ tr.innerHTML=`
+ <td class="num"></td>
  <td><select class="edu">${opts(educations,data.edu||'کارشناسی')}</select></td>
  <td><select class="spec">${opts(specialties,data.spec||'مرتبط با ICT')}</select></td>
- <td><input class="count" type="number" min="0" step="1" inputmode="numeric" value="${data.count??''}" placeholder="مثلاً ۲"></td>
- <td><input class="months" type="number" min="0" max="12" step="0.5" inputmode="decimal" value="${data.months??12}" placeholder="۰ تا ۱۲"></td>
+ <td><input class="count" type="number" min="0" step="1"
+ inputmode="numeric" value="${data.count??''}" placeholder="مثلاً ۲"></td>
+ <td><input class="months" type="number" min="0" max="12" step="0.5"
+ inputmode="decimal" value="${data.months??12}" placeholder="۰ تا ۱۲"></td>
  <td class="pm">۰</td>
- <td class="deletecol"><button class="danger" type="button" onclick="this.closest('tr').remove();recalc()">حذف</button></td>`;
+ <td class="deletecol">
+ <button class="danger" type="button"
+ onclick="this.closest('tr').remove();recalc()">حذف</button>
+ </td>`;
+
  document.getElementById('rows').appendChild(tr);
- tr.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',recalc));
+ tr.querySelectorAll('input,select').forEach(el=>
+ el.addEventListener('input',recalc)
+ );
  recalc();
 }
-function fa(n,d=2){return Number(n).toLocaleString('fa-IR',{maximumFractionDigits:d});}
+
+function fa(n,d=2){
+ return Number(n).toLocaleString('fa-IR',{
+ maximumFractionDigits:d
+ });
+}
+
 function recalc(){
- const totals={edu:{},spec:{}}, rows=[...document.querySelectorAll('#rows tr')];let pm=0;
+ const totals={edu:{},spec:{}};
+ const rows=[...document.querySelectorAll('#rows tr')];
+ let pm=0;
+
  rows.forEach((tr,i)=>{
   tr.querySelector('.num').textContent=fa(i+1,0);
+
   const count=Math.max(0,Number(tr.querySelector('.count').value)||0);
-  const months=Math.max(0,Math.min(12,Number(tr.querySelector('.months').value)||0));
-  const value=count*months;pm+=value;tr.querySelector('.pm').textContent=fa(value);
-  const edu=tr.querySelector('.edu').value,spec=tr.querySelector('.spec').value;
+  const months=Math.max(0,Math.min(12,
+   Number(tr.querySelector('.months').value)||0
+  ));
+
+  const value=count*months;
+  pm+=value;
+  tr.querySelector('.pm').textContent=fa(value);
+
+  const edu=tr.querySelector('.edu').value;
+  const spec=tr.querySelector('.spec').value;
+
   totals.edu[edu]=(totals.edu[edu]||0)+value;
   totals.spec[spec]=(totals.spec[spec]||0)+value;
  });
+
  document.getElementById('personMonths').textContent=fa(pm);
  document.getElementById('average').textContent=fa(pm/12);
- document.getElementById('educationSummary').innerHTML=educations.map(k=>`<tr><td>${k}</td><td>${fa((totals.edu[k]||0)/12)}</td></tr>`).join('');
- document.getElementById('specialtySummary').innerHTML=specialties.map(k=>`<tr><td>${k}</td><td>${fa((totals.spec[k]||0)/12)}</td></tr>`).join('');
+
+ document.getElementById('educationSummary').innerHTML=
+ educations.map(k=>
+ `<tr><td>${k}</td><td>${fa((totals.edu[k]||0)/12)}</td></tr>`
+ ).join('');
+
+ document.getElementById('specialtySummary').innerHTML=
+ specialties.map(k=>
+ `<tr><td>${k}</td><td>${fa((totals.spec[k]||0)/12)}</td></tr>`
+ ).join('');
 }
-function resetAll(){document.getElementById('rows').innerHTML='';nextId=1;addRow({months:12});}
+
+// محاسبه حقوق و دستمزد
+const salaryGroups=[
+ {id:'full',label:'تمام‌وقت'},
+ {id:'part',label:'پاره‌وقت'},
+ {id:'unpaid',label:'بدون مزد'}
+];
+
+function salaryValue(id){
+ const amount=Math.max(0,
+  Number(document.getElementById(id+'Amount').value)||0
+ );
+ const type=document.getElementById(id+'Type').value;
+
+ // مبلغ ماهانه به سالانه تبدیل می‌شود
+ const annual=type==='monthly'?amount*12:amount;
+ const monthly=annual/12;
+
+ document.getElementById(id+'Annual').textContent=
+ fa(annual,0)+' ریال';
+
+ document.getElementById(id+'Monthly').textContent=
+ fa(monthly,0)+' ریال';
+
+ return {annual,monthly,amount,type};
+}
+
+function recalcSalary(){
+ let totalAnnual=0;
+
+ salaryGroups.forEach(group=>{
+  const result=salaryValue(group.id);
+  totalAnnual+=result.annual;
+ });
+
+ document.getElementById('totalAnnual').textContent=
+ fa(totalAnnual,0);
+
+ document.getElementById('totalMonthly').textContent=
+ fa(totalAnnual/12,0);
+}
+
+salaryGroups.forEach(group=>{
+ document.getElementById(group.id+'Amount')
+ .addEventListener('input',recalcSalary);
+
+ document.getElementById(group.id+'Type')
+ .addEventListener('change',recalcSalary);
+});
+
+function resetAll(){
+ document.getElementById('rows').innerHTML='';
+ nextId=1;
+ addRow({months:12});
+ addRow({months:12});
+ addRow({months:12});
+
+ salaryGroups.forEach(group=>{
+  document.getElementById(group.id+'Amount').value='';
+  document.getElementById(group.id+'Type').value='monthly';
+ });
+ recalcSalary();
+}
+
 function downloadCSV(){
- const lines=[['ردیف','مدرک تحصیلی','نوع تخصص','تعداد کارکنان','ماه اشتغال','نفرماه']];
- [...document.querySelectorAll('#rows tr')].forEach((tr,i)=>lines.push([
- i+1,tr.querySelector('.edu').value,tr.querySelector('.spec').value,
- tr.querySelector('.count').value,tr.querySelector('.months').value,
- (Number(tr.querySelector('.count').value)||0)*(Number(tr.querySelector('.months').value)||0)
- ]));
- lines.push([]);lines.push(['مجموع نفرماه',document.getElementById('personMonths').textContent]);
- lines.push(['متوسط کل کارکنان',document.getElementById('average').textContent]);
- const csv='\ufeff'+lines.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='natije-miyangin-karkonan.csv';a.click();URL.revokeObjectURL(a.href);
+ const lines=[
+ ['ردیف','مدرک تحصیلی','نوع تخصص','تعداد کارکنان',
+  'ماه اشتغال','نفرماه']
+ ];
+
+ [...document.querySelectorAll('#rows tr')].forEach((tr,i)=>{
+  const count=Number(tr.querySelector('.count').value)||0;
+  const months=Number(tr.querySelector('.months').value)||0;
+
+  lines.push([
+   i+1,
+   tr.querySelector('.edu').value,
+   tr.querySelector('.spec').value,
+   tr.querySelector('.count').value,
+   tr.querySelector('.months').value,
+   count*months
+  ]);
+ });
+
+ lines.push([]);
+ lines.push(['مجموع نفرماه',
+  document.getElementById('personMonths').textContent]);
+ lines.push(['متوسط کل کارکنان',
+  document.getElementById('average').textContent]);
+
+ lines.push([]);
+ lines.push(['حقوق و مزایای کارکنان']);
+ lines.push([
+  'گروه کارکنان','مبلغ اعلام‌شده','نوع مبلغ',
+  'حقوق سالانه','معادل ماهانه'
+ ]);
+
+ salaryGroups.forEach(group=>{
+  const result=salaryValue(group.id);
+  lines.push([
+   group.label,
+   result.amount,
+   result.type==='monthly'?'ماهانه':'سالانه',
+   result.annual,
+   result.monthly
+  ]);
+ });
+
+ lines.push([]);
+ lines.push([
+  'مجموع حقوق سالانه کل کارگاه',
+  document.getElementById('totalAnnual').textContent
+ ]);
+ lines.push([
+  'معادل ماهانه مجموع پرداختی‌ها',
+  document.getElementById('totalMonthly').textContent
+ ]);
+
+ const csv='\ufeff'+lines.map(r=>
+  r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')
+ ).join('\r\n');
+
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(
+  new Blob([csv],{type:'text/csv;charset=utf-8'})
+ );
+ a.download='natije-miyangin-karkonan-va-hoghoogh.csv';
+ a.click();
+ URL.revokeObjectURL(a.href);
 }
-addRow({months:12});addRow({months:12});addRow({months:12});
+
+addRow({months:12});
+addRow({months:12});
+addRow({months:12});
+recalcSalary();
 </script>
-</body></html>
+</body>
+</html>
